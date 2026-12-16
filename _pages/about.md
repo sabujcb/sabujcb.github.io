@@ -10,19 +10,18 @@ nav: false
   <div>
     <div class="academic-section-heading">
       <p class="academic-eyebrow">About</p>
-      <h2 id="about-heading">Interdisciplinary analysis with scientific discipline.</h2>
+      <h2 id="about-heading">From public health to computational biology</h2>
     </div>
     <div class="academic-about-copy">
       <p>
-        I am a Project Researcher in the Department of Computing and an MSc Data Analytics student at the University
-        of Turku. My background spans statistics, mathematical sciences, public health, Internet of Things
-        engineering, machine learning, and computational research.
+        I’m an MSc student in Data Analytics at the University of Turku. My training in statistics, mathematical sciences,
+        public health and IoT engineering shapes how I approach a dataset. I start by asking how the measurements
+        were collected and which patients or settings a model should generalize to.
       </p>
       <p>
-        I work on reproducible and interpretable data-driven solutions, particularly in computational biology,
-        microbiome analytics, biostatistics, predictive modeling, and research software. My approach emphasizes data
-        quality, leakage prevention, appropriate validation, transparent evaluation, and outputs that can be
-        reproduced by other researchers.
+        In my microbiome research, I compare Joint-RPCA implementations in R and Python. I check whether the two
+        workflows retain the same samples and features before comparing their results.
+        <a href="{{ '/research/' | relative_url }}">Explore the methods and code</a>
       </p>
     </div>
   </div>
@@ -48,14 +47,45 @@ nav: false
   </aside>
 </section>
 
+<section aria-labelledby="featured-heading">
+  <div class="academic-section-heading">
+    <p class="academic-eyebrow">Selected work</p>
+    <h2 id="featured-heading">Featured projects</h2>
+  </div>
+  <div class="academic-card-grid">
+    {% assign areas = "research,machine-learning,data-science" | split: "," %}
+    {% for area in areas %}
+      {% assign featured = site.projects | where: "category", area | sort: "featured_order" | first %}
+      {% if featured %}
+        <article class="academic-card">
+          <span class="academic-eyebrow">{{ area | replace: "-", " " | capitalize }}</span>
+          <h3><a href="{{ featured.url | relative_url }}">{{ featured.title | escape }}</a></h3>
+          <p>{{ featured.description | escape }}</p>
+        </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+<section aria-labelledby="publications-heading">
+  <div class="academic-section-heading">
+    <p class="academic-eyebrow">Selected publications</p>
+    <h2 id="publications-heading">Health research</h2>
+  </div>
+  <p>
+    <strong>Acta Biomaterialia · 2021 · Co-author</strong><br>
+    <a href="https://doi.org/10.1016/j.actbio.2021.03.047">Combined blockade of complement C5 and TLR co-receptor CD14 synergistically inhibits pig-to-human corneal xenograft induced innate inflammatory responses</a>
+  </p>
+  <p>
+    <strong>Resuscitation · 2020 · ICARE group collaborator</strong><br>
+    <a href="https://doi.org/10.1016/j.resuscitation.2019.12.030">Cardiac arrest: An interdisciplinary review of the literature from 2018</a>
+  </p>
+</section>
+
 <section aria-labelledby="focus-heading">
   <div class="academic-section-heading">
     <p class="academic-eyebrow">Technical focus</p>
-    <h2 id="focus-heading">Methods, software, and domain knowledge working together.</h2>
-    <p>
-      My portfolio connects statistical reasoning with implementation: the evaluation design, data pipeline, and
-      software behavior are treated as part of the scientific result.
-    </p>
+    <h2 id="focus-heading">Methods and tools</h2>
   </div>
 
   <div class="academic-card-grid">
@@ -77,33 +107,11 @@ nav: false
   </div>
 </section>
 
-<section aria-labelledby="practice-heading">
-  <div class="academic-section-heading">
-    <p class="academic-eyebrow">Research practice</p>
-    <h2 id="practice-heading">What I optimize for</h2>
-  </div>
-  <div class="academic-principles">
-    <div class="academic-principle">
-      <strong>Validation integrity</strong>
-      <span>Evaluation schemes should match the intended scientific or operational use.</span>
-    </div>
-    <div class="academic-principle">
-      <strong>Reproducibility</strong>
-      <span>Inputs, transformations, configurations, versions, and outputs should remain traceable.</span>
-    </div>
-    <div class="academic-principle">
-      <strong>Interpretability</strong>
-      <span>Results should communicate assumptions, uncertainty, limitations, and practical meaning.</span>
-    </div>
-  </div>
-</section>
-
 <section class="academic-closing" aria-labelledby="collaboration-heading">
   <div>
     <h2 id="collaboration-heading">Research and technical collaboration</h2>
     <p>
-      I welcome discussions about computational biology, data science, research software, thesis or PhD work, and
-      methodologically rigorous machine-learning projects.
+      I welcome research collaborations and PhD opportunities in computational biology, as well as projects in data science and machine learning engineering.
     </p>
   </div>
   <a class="academic-button academic-button-primary" href="{{ '/contact/' | relative_url }}">
